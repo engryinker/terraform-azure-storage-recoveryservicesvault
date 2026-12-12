@@ -7,9 +7,11 @@ module "storage-recoveryservicesvault" {
 
   resource_group_name = "rg-example"
   location            = "eastus"
-  tags = {
-    environment = "dev"
-  }
+
+  workload    = "example"
+  env         = "dev"
+  owner       = "cloud-ops@copeland.com"
+  cost_center = "CC-7200"
 
   recovery_services_vaults = {} # see README Inputs table / upstream module docs for the per-entry schema
 }

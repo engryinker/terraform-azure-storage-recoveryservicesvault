@@ -7,10 +7,10 @@ module "recovery_services_vault" {
   version  = "1.3.3"
   for_each = var.recovery_services_vaults
 
-  name                                           = each.value.name
+  name                                           = local.recovery_services_vaults_names[each.key]
   location                                       = var.location
   resource_group_name                            = var.resource_group_name
-  tags                                           = coalesce(each.value.tags, var.tags)
+  tags                                           = local.recovery_services_vaults_tags[each.key]
   enable_telemetry                               = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   alerts_for_all_job_failures_enabled            = each.value.alerts_for_all_job_failures_enabled
   workload_backup_policy                         = each.value.workload_backup_policy
